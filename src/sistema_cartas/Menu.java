@@ -1,3 +1,8 @@
+/*
+* Este es un menu para terminal con la misma logica que los formularios en entorno grafico, no se usa pero por si acaso
+* no lo borrare de momento...
+* */
+
 package sistema_cartas;
 
 import java.util.Scanner;
