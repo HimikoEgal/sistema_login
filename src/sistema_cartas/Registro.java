@@ -8,52 +8,62 @@ public class Registro {
     private String nombre;
     private String pass;
 
-    //Constructor de Registro
+    // Constructor de Registro
     public Registro(String nombre, String email, String pass) {
         setEmail(email);
         setNombre(nombre);
         setPass(pass);
     }
 
-    //Validamos que nombre, pass e email no vengan vacios
+    // Validamos que el nombre no venga vacio
     public void setNombre(String nombre) {
-        if(nombre != null){
+        if(nombre != null && !nombre.isBlank()){
             this.nombre = nombre;
         }
     }
 
+    // Validamos que el password cumpla con la regex
     public void setPass(String pass) {
-        if(pass != null){
+        if(passwordRegex(pass)){
             this.pass = pass;
         }
     }
 
+    // Validamos que el email cumpla con la regex
     public void setEmail(String email) {
-        if(strictRegex(email)){//Si la validacion es true seteamos el email, si no queda vacio
+        if(strictRegex(email)){
             this.email = email;
         }
     }
 
-    //Inicializamos nuestra regex (una estructura generica de email) para poder validar el email del usuario.
+    // Inicializamos nuestra regex para validar el email
     public boolean strictRegex(String emailAddress) {
         String regexPattern = "^(?=.{1,64}@)[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*@"
                 + "[^-][A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(\\.[A-Za-z]{2,})$";
-        return patternMatches(emailAddress, regexPattern); //Pasamos nuestro email y la regex a nuestro validador
+
+        return patternMatches(emailAddress, regexPattern);
     }
 
-    //Validador de email
-    public static boolean patternMatches(String emailAddress, String regexPattern) {
-        return Pattern.compile(regexPattern)//Iniciamos la regex
-                .matcher(emailAddress)//Le pasamos el email
-                .matches();//Compara si la estructura del email es valida con respecto a la regex y regresa boolean
+    // Inicializamos la regex para validar el password
+    public boolean passwordRegex(String Userpassword) {
+        String regexPattern = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z\\d\\s]).{8,}$";
+
+        return patternMatches(Userpassword, regexPattern);
     }
 
-    //Verificar datos para crear nuevo usuario
+    // Validador de regex
+    public static boolean patternMatches(String datoUsuario, String regexPattern) {
+        return Pattern.compile(regexPattern)
+                .matcher(datoUsuario)
+                .matches();
+    }
+
+    // Verificar datos para crear nuevo usuario
     public boolean verificarDatosUsuario(){
         return nombre != null && pass != null && email != null;
     }
 
-    //Getters para crear usuario
+    // Getters para crear usuario
     public String getEmail() {
         return email;
     }
