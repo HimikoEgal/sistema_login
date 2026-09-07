@@ -2,11 +2,15 @@
 
 Sistema de registro e inicio de sesión para una aplicación de compra y venta de cartas.
 
-## Versión 0.2
+## Versión 0.3
 
-En esta versión se agregó una **interfaz gráfica** utilizando Java Swing para el registro e inicio de sesión de usuarios.
+En esta versión se agregó una **Password regex** que validara que el usuario se pueda registrar si cumple con las siguientes condiciones:
 
-La lógica principal del sistema se mantiene, pero ahora la interacción con el usuario se realiza mediante ventanas y campos de texto en lugar de la consola.
+* Mínimo 8 caracteres.
+* Una minúscula.
+* Una mayúscula.
+* Un número.
+* Un símbolo especial.
 
 ## Descripción
 
@@ -106,15 +110,8 @@ El menú y el formulario de consola de la version anterior se mantienen en el pr
 
 ## Próximamente
 
-### Mejoras en la seguridad
+### Mejoras en la accesibilidad
 
-La validación de contraseñas será mejorada para establecer requisitos mínimos de seguridad.
-
-Se planea implementar:
-
-* Mínimo de 8 caracteres.
-* Al menos una letra mayúscula.
-* Al menos un símbolo especial.
 * Mensajes que indiquen al usuario qué requisito de seguridad no está cumpliendo.
 
 ### Mejoras en la interfaz
